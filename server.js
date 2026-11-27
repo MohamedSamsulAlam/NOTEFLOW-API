@@ -1,29 +1,41 @@
 
 const express = require("express");
+const path = require("path");
 
 const app = express();
 const PORT = 3000;
 
-// Middleware: Read JSON data from requests
+// Middleware
 app.use(express.json());
 
+// Serve frontend files
+app.use(express.static(path.join(__dirname, "public")));
+
 // Temporary Notes Storage
+const now = () => new Date().toISOString();
+
 let notes = [
     {
         id: 1,
         title: "My First Note",
-        content: "Welcome to NOTEFLOW!"
+        content: "Welcome to NOTEFLOW!",
+        isFavorite: false,
+        createdAt: now(),
+        updatedAt: now()
     }
 ];
 
-// Generate unique IDs for new notes
+// Generate unique IDs
 let nextId = Math.max(0, ...notes.map(note => note.id)) + 1;
 
 
-// HOME ROUTE
-app.get("/", (req, res) => {
-    res.status(200).send("Welcome to NOTEFLOW API!");
-});
+// Validate Note ID
+function getValidNoteId(id) {
+    const noteId = Number(id);
+    return Number.isInteger(noteId) && noteId > 0
+        ? noteId
+        : null;
+}
 
 
 // CREATE - Add a New Note
@@ -42,10 +54,15 @@ app.post("/api/notes", (req, res) => {
             });
         }
 
+        const timestamp = now();
+
         const newNote = {
             id: nextId++,
             title: title.trim(),
-            content: content.trim()
+            content: content.trim(),
+            isFavorite: false,
+            createdAt: timestamp,
+            updatedAt: timestamp
         };
 
         notes.push(newNote);
@@ -79,12 +96,53 @@ app.get("/api/notes", (req, res) => {
 });
 
 
+// READ - Get Favorite Notes
+app.get("/api/notes/favorites", (req, res) => {
+    try {
+        const favoriteNotes = notes.filter(
+            note => note.isFavorite
+        );
+
+        res.status(200).json({
+            message: "Favorite notes retrieved successfully",
+            notes: favoriteNotes
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: "Failed to retrieve favorite notes"
+        });
+    }
+});
+
+
+// READ - Get Recent Notes
+app.get("/api/notes/recent", (req, res) => {
+    try {
+        const recentNotes = [...notes].sort(
+            (a, b) =>
+                new Date(b.updatedAt) - new Date(a.updatedAt)
+        );
+
+        res.status(200).json({
+            message: "Recent notes retrieved successfully",
+            notes: recentNotes
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: "Failed to retrieve recent notes"
+        });
+    }
+});
+
+
 // READ - Get a Single Note
 app.get("/api/notes/:id", (req, res) => {
     try {
-        const noteId = Number(req.params.id);
+        const noteId = getValidNoteId(req.params.id);
 
-        if (!Number.isInteger(noteId) || noteId <= 0) {
+        if (!noteId) {
             return res.status(400).json({
                 message: "Invalid note ID"
             });
@@ -114,10 +172,10 @@ app.get("/api/notes/:id", (req, res) => {
 // UPDATE - Update an Existing Note
 app.put("/api/notes/:id", (req, res) => {
     try {
-        const noteId = Number(req.params.id);
+        const noteId = getValidNoteId(req.params.id);
         const { title, content } = req.body;
 
-        if (!Number.isInteger(noteId) || noteId <= 0) {
+        if (!noteId) {
             return res.status(400).json({
                 message: "Invalid note ID"
             });
@@ -144,6 +202,7 @@ app.put("/api/notes/:id", (req, res) => {
 
         note.title = title.trim();
         note.content = content.trim();
+        note.updatedAt = now();
 
         res.status(200).json({
             message: "Note updated successfully",
@@ -158,12 +217,47 @@ app.put("/api/notes/:id", (req, res) => {
 });
 
 
+// UPDATE - Toggle Favorite Status
+app.patch("/api/notes/:id/favorite", (req, res) => {
+    try {
+        const noteId = getValidNoteId(req.params.id);
+
+        if (!noteId) {
+            return res.status(400).json({
+                message: "Invalid note ID"
+            });
+        }
+
+        const note = notes.find(n => n.id === noteId);
+
+        if (!note) {
+            return res.status(404).json({
+                message: "Note not found"
+            });
+        }
+
+        note.isFavorite = !note.isFavorite;
+        note.updatedAt = now();
+
+        res.status(200).json({
+            message: "Favorite status updated successfully",
+            note: note
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: "Failed to update favorite status"
+        });
+    }
+});
+
+
 // DELETE - Delete an Existing Note
 app.delete("/api/notes/:id", (req, res) => {
     try {
-        const noteId = Number(req.params.id);
+        const noteId = getValidNoteId(req.params.id);
 
-        if (!Number.isInteger(noteId) || noteId <= 0) {
+        if (!noteId) {
             return res.status(400).json({
                 message: "Invalid note ID"
             });
@@ -192,7 +286,7 @@ app.delete("/api/notes/:id", (req, res) => {
 });
 
 
-// Handle unknown API routes
+// Handle unknown routes
 app.use((req, res) => {
     res.status(404).json({
         message: "Route not found"
@@ -200,7 +294,7 @@ app.use((req, res) => {
 });
 
 
-// Handle invalid JSON and other errors
+// Handle errors
 app.use((err, req, res, next) => {
     if (err instanceof SyntaxError && err.status === 400 && "body" in err) {
         return res.status(400).json({
@@ -216,5 +310,5 @@ app.use((err, req, res, next) => {
 
 // Start Server
 app.listen(PORT, () => {
-    console.log(`NOTEFLOW API running on http://localhost:${PORT}`);
+    console.log(`NOTEFLOW running on http://localhost:${PORT}`);
 });

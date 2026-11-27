@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOTEFLOW | Your Personal Notes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-icon">N</span>
+                <span>NOTEFLOW</span>
+            </div>
+
+            <p class="menu-label">WORKSPACE</p>
+
+            <nav>
+    <a href="#" class="nav-item active" data-view="all">
+        ▦ &nbsp; All Notes
+    </a>
+
+    <a href="#" class="nav-item" data-view="favorites">
+        ☆ &nbsp; Favorites
+    </a>
+
+    <a href="#" class="nav-item" data-view="recent">
+        ◷ &nbsp; Recent
+    </a>
+</nav>
+
+            <div class="sidebar-bottom">
+                <div class="profile">
+                    <div class="avatar">M</div>
+                    <div>
+                        <strong>My Workspace</strong>
+                        <small>Personal Account</small>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">YOUR PERSONAL SPACE</p>
+                    <h1>My Notes<span>.</span></h1>
+                </div>
+
+                <button class="new-note-btn" id="newNoteBtn">
+                    + New Note
+                </button>
+            </header>
+
+            <section class="welcome-card">
+                <div>
+                    <p class="welcome-label">A LITTLE INSPIRATION</p>
+                    <h2>Capture your thoughts.<br>Keep your ideas alive.</h2>
+                    <p class="welcome-description">
+                        Your ideas deserve a beautiful place to grow.
+                    </p>
+                </div>
+                <div class="welcome-decoration">✦</div>
+            </section>
+
+            <section class="notes-header">
+                <div>
+                    <h2>All Notes</h2>
+                    <p>Your thoughts, all in one place.</p>
+                </div>
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search notes..."
+                    aria-label="Search notes"
+                >
+            </section>
+
+            <section id="notesContainer" class="notes-grid">
+                <!-- Notes will appear here -->
+            </section>
+
+            <footer>
+                Crafted with care <span>♥</span> by NOTEFLOW
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- Note Modal -->
+    <div class="modal" id="noteModal">
+        <div class="modal-content">
+            <button class="close-btn" id="closeModal">×</button>
+
+            <p class="eyebrow">YOUR IDEAS MATTER</p>
+            <h2 id="modalTitle">Create a Note</h2>
+
+            <form id="noteForm">
+                <input
+                    type="text"
+                    id="noteTitle"
+                    placeholder="Give your note a title"
+                    required
+                >
+
+                <textarea
+                    id="noteContent"
+                    placeholder="Write your thoughts here..."
+                    required
+                ></textarea>
+
+                <button type="submit" class="save-btn">
+                    Save Note
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
