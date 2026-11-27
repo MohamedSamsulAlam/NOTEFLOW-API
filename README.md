@@ -1,29 +1,45 @@
+# NOTEFLOW – Notes Management Application
 
-# NOTEFLOW API
+A simple and user-friendly Notes Management Application built using Node.js, Express.js, HTML, CSS, and JavaScript.
 
-A simple REST API built using Node.js and Express.js to manage notes.
+NOTEFLOW allows users to create, view, update, delete, search, and manage their notes through a REST API and a premium Champagne Gold themed user interface.
 
 ## Features
 
-- Create a new note
-- Get all notes
-- Get a single note by ID
-- Update an existing note
-- Delete a note
+### Notes Management
+- Create new notes
+- View all notes
+- View a single note by ID
+- Update existing notes
+- Delete notes
+
+### Additional Features
+- Add or remove notes from Favorites
+- View recently created or updated notes
+- Search notes by title or content
 - Input validation
 - Error handling
 - In-memory data storage
+
+### User Interface
+- Premium Champagne Gold theme
+- Clean and simple dashboard
+- Sidebar navigation
+- Responsive note cards
+- Create and Edit note modal
 
 ## Technologies Used
 
 - Node.js
 - Express.js
+- HTML5
+- CSS3
 - JavaScript
 - Postman
 
 ## Installation
 
-1. Clone or download this project.
+1. Clone or download this repository.
 2. Open the project folder in the terminal.
 3. Install dependencies:
 
@@ -37,7 +53,7 @@ npm install
 node server.js
 ```
 
-Server runs at:
+Open the application in your browser:
 
 http://localhost:3000
 
@@ -49,16 +65,21 @@ http://localhost:3000
 | POST | /api/notes | Create a note |
 | GET | /api/notes | Get all notes |
 | GET | /api/notes/:id | Get a single note |
+| GET | /api/notes/favorites | Get favorite notes |
+| GET | /api/notes/recent | Get recent notes |
 | PUT | /api/notes/:id | Update a note |
+| PATCH | /api/notes/:id/favorite | Toggle favorite status |
 | DELETE | /api/notes/:id | Delete a note |
 
 ## Data Storage
 
-This project uses an in-memory array to store notes. Data resets when the server restarts.
+This project uses an in-memory array to store notes.
+
+Note: All notes are reset when the server restarts.
 
 ## Testing
 
-All CRUD operations were tested successfully using Postman.
+CRUD operations and additional features were tested successfully.
 
 ## Author
 
